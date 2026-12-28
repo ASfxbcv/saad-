@@ -2,12 +2,18 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; manifest-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>كريم استوديو | Studio karim</title>
 <meta name="claude:search" content="موقع حجز لاستوديو تصوير باسم كريم استوديو. فيه باقات أعراس ودخول، فضانية، فاتحة، تخرج ونجاح، افتتاحات، إيفنتات، دعاية المحلات، وتصوير درون، مع معرض صور من الأعمال ونموذج حجز يفتح رسالة واتساب. تصميم متحرك مع النزول، فيه زفّة ليبية كرتونية بالزبون، والكلام بالليبي.">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="كريم استوديو">
+<meta name="theme-color" content="#100c09">
 <style>
 :root{--bg:#faf6ef;--card:#fff;--ink:#17110c;--mute:#6f6354;--line:#17110c24;--a:#e8b25c;--b:#e8b25c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#100c09;--card:#1c1611;--ink:#f7efe2;--mute:#bcae98;--line:#e8b25c33;color-scheme:dark}}
@@ -311,6 +317,8 @@ dialog::backdrop{background:#000e}
 </form>
 </section>
 
+<div id="pwa" style="text-align:center;padding:24px 16px"><button class="btn" type="button" id="inst">ثبّت التطبيق</button>
+<p id="how" hidden>آيفون: افتح الموقع في Safari، اضغط زر المشاركة، وبعدها «إضافة إلى الشاشة الرئيسية».<br>أندرويد: افتحه في Chrome، ومن القائمة اختار «تثبيت التطبيق».</p></div>
 <footer>كريم استوديو<br>فيسبوك: <a href='https://www.facebook.com/share/1G8NYg9tuu/?mibextid=wwXIfr' target='_blank' rel='noopener noreferrer'><bdi>Studio karim/كريم استوديو</bdi></a><br>واتساب: <a href="https://wa.me/218918166171" target="_blank" rel="noopener noreferrer" dir="ltr">0918166171</a></footer>
 <a class="btn" id="fab" href="#book">احجز توا</a>
 
@@ -474,6 +482,10 @@ setInterval(() => {
 }, 3500);
 $('like').addEventListener('click', () => { $('srv').value = SRV[cat]; build(); $('book').scrollIntoView(); });
 show('w');
+let ip = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ip = e; });
+$('inst').addEventListener('click', () => { if (ip) { ip.prompt(); ip = null; } else $('how').hidden = false; });
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) $('pwa').hidden = true;
 </script>
 </body>
 </html>
